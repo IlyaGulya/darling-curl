@@ -170,6 +170,11 @@
 #define OPENSSL_load_builtin_modules(x)
 #endif
 
+#if defined(LIBRESSL_VERSION_NUMBER) && (LIBRESSL_VERSION_NUMBER >= 0x40300000L)
+/* Removed from modern LibreSSL; module loading is not needed there. */
+#define OPENSSL_load_builtin_modules()
+#endif
+
 /*
  * Whether SSL_CTX_set_keylog_callback is available.
  * OpenSSL: supported since 1.1.1 https://github.com/openssl/openssl/pull/2287
